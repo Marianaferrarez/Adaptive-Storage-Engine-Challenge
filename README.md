@@ -5,6 +5,8 @@ Challenge*, entrega única): um storage engine chave-valor persistente com
 chaves `uint64` e valores de tamanho variável, operações **PUT, GET, DELETE e
 VERIFY** via JSON Lines.
 
+Repositório: https://github.com/Marianaferrarez/Adaptive-Storage-Engine-Challenge
+
 ## Integrantes
 
 | Nome | Matrícula |
@@ -18,12 +20,16 @@ VERIFY** via JSON Lines.
 | Item | Versão |
 |------|--------|
 | Linguagem | C++17 |
-| Compilador | g++ ≥ 9 (testado com g++ 15.2, Ubuntu / WSL2) |
+| Compilador | g++ ≥ 9 (testado com g++ 15.2 no Ubuntu / WSL2 e g++ 13.3 no Ubuntu 24.04) |
 | Build | GNU make ≥ 4 (opcional: sem `make`, o `run.sh` chama o g++ direto) |
 | Testes | bash, Python ≥ 3.8 (só biblioteca padrão), coreutils, `flock` (util-linux) |
 | Biblioteca | [nlohmann/json 3.x](https://github.com/nlohmann/json) — header-only, já incluída em `src/third_party/`. Usada **apenas** para ler/escrever o protocolo JSONL; não participa do armazenamento. |
 
 Instalação no Ubuntu/Debian: `sudo apt install g++ make python3`.
+
+Não é preciso instalar o nlohmann/json no sistema: o projeto usa a versão single header (json.hpp amalgamado), então o código compila apenas com o g++.
+
+Os comandos do guia usam `python`. Se esse comando não existir na máquina (comum no Ubuntu), use `python3` no lugar ou instale o pacote com `sudo apt install python-is-python3`.
 
 Nenhum SGBD/storage engine pronto é usado; toda a persistência é feita pelo
 grupo com `open`/`pwrite`/`pread`/`fsync` (POSIX).
